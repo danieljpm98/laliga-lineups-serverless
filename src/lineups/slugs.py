@@ -3,13 +3,11 @@ import unicodedata
 
 def season_string(start_year: int) -> str:
     """
-    Returns the season string
-    (e.g. for 2026 start year -> 26-27)
+    Returns the season string (e.g. for 2026 start year -> 26-27)
     """
-    start = start_year % 100  # Returns remainder
+    start = start_year % 100
     end = (start_year + 1) % 100
 
-    # return f"{start_year % 100:02d}-{(start_year + 1) % 100:02d}"
     return f"{start:02d}-{end:02d}"
 
 
@@ -25,11 +23,10 @@ SLUG_EXCEPTIONS: dict[str, str] = {
 
 def team_slug(short_name: str) -> str:
     """
-    Turn the API's team name's shortName into the slug
-    used in jornadaperfecta URLs.
+    Turn the API's team name's shortName into the slug used in jornadaperfecta URLs.
     """
 
-    # Return the exceptions
+    # Teams whose slug doesn't follow the rule
     if short_name in SLUG_EXCEPTIONS:
         return SLUG_EXCEPTIONS[short_name]
 
